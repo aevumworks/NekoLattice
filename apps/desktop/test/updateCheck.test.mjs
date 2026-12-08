@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { test } from "node:test";
 
 const updateCheck = readFileSync(new URL("../src/updateCheck.ts", import.meta.url), "utf8");
@@ -35,4 +38,27 @@ test("release workflow builds intel mac too", () => {
   assert.match(releaseWorkflow, /macos-intel:/);
   assert.match(releaseWorkflow, /--target x86_64-apple-darwin/);
   assert.match(releaseWorkflow, /needs: \[macos, macos-intel, windows\]/);
+});
+
+test("an installed version bump does not trigger its own update notification", async (t) => {
+  const root = mkdtempSync(join(tmpdir(), "nekodrop-update-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "src"));
+  mkdirSync(join(root, "src-tauri"));
+  writeFileSync(join(root, "src-tauri", "tauri.conf.json"), JSON.stringify({ version: "0.1.2" }));
+  const modulePath = join(root, "src", "updateCheck.mts");
+  writeFileSync(modulePath, updateCheck);
+  const { CURRENT_VERSION, checkForUpdate } = await import(pathToFileURL(modulePath).href);
+
+  let tag = "v0.1.2";
+  t.mock.method(globalThis, "fetch", async () => Response.json({ tag_name: tag }));
+  assert.equal(await checkForUpdate(), null, "the installed release is not an update");
+  assert.equal(CURRENT_VERSION, "0.1.2");
+  tag = "v0.1.3";
+  assert.equal((await checkForUpdate())?.tagName, tag);
+});
+
+test("the version row shows the installed version without claiming an unchecked update status", () => {
+  assert.match(settingsView, /t\("\{version\} · 当前版本", \{ version: CURRENT_VERSION \}\)/);
+  assert.doesNotMatch(settingsView, /已是最新/);
 });

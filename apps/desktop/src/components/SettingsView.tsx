@@ -7,6 +7,7 @@ import {
 } from "@/ui/controls";
 import { ScrollFade, useScrollFade } from "@/ui/scrollFade";
 import { useAppContext } from "../context/AppContext";
+import { CURRENT_VERSION } from "../updateCheck";
 import { copyTextToClipboard } from "../context/helpers";
 
 /**
@@ -228,7 +229,7 @@ export function SettingsView() {
                     target="_blank" rel="noopener noreferrer">{t("前往下载")}</ButtonLink>
                 </div>
               ) : (
-                <Chip variant="caption" color="neutral">{t("0.1.1 · 已是最新")}</Chip>
+                <Chip variant="caption" color="neutral">{t("{version} · 当前版本", { version: CURRENT_VERSION })}</Chip>
               )}
             </div>
           </div>

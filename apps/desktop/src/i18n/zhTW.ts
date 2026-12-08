@@ -260,7 +260,7 @@ export const ZH_TW_DICT: Record<string, string> = {
   "Apache-2.0 开源 · Rust + Tauri": "Apache-2.0 開源 · Rust + Tauri",
   "新版本 {tag}": "新版本 {tag}",
   "前往下载": "前往下載",
-  "0.1.1 · 已是最新": "0.1.1 · 已是最新",
+  "{version} · 当前版本": "{version} · 目前版本",
   "本地桥 · 本机应用接入": "本機橋 · 本機應用接入",
   "运行状态": "執行狀態",
   "localhost 请求入口": "localhost 請求入口",

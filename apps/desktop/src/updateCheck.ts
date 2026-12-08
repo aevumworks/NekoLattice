@@ -3,12 +3,14 @@
  * 只做提示不自动下载（自动更新需要签名密钥，后续接 tauri updater）。
  */
 
+import tauriConfig from "../src-tauri/tauri.conf.json" with { type: "json" };
+
 export interface UpdateInfo {
   tagName: string;
   url: string;
 }
 
-const CURRENT_VERSION = "0.1.1";
+export const CURRENT_VERSION = tauriConfig.version;
 const RELEASES_API = "https://api.github.com/repos/Hisakazu333/NekoLattice/releases/latest";
 const RELEASES_PAGE = "https://github.com/Hisakazu333/NekoLattice/releases/latest";
 

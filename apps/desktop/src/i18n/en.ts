@@ -260,7 +260,7 @@ export const EN_DICT: Record<string, string> = {
   "Apache-2.0 开源 · Rust + Tauri": "Apache-2.0 Open Source · Rust + Tauri",
   "新版本 {tag}": "Update {tag}",
   "前往下载": "Download",
-  "0.1.1 · 已是最新": "0.1.1 · Up to date",
+  "{version} · 当前版本": "{version} · Installed version",
   "本地桥 · 本机应用接入": "Local Bridge · Local App Integration",
   "运行状态": "Runtime Status",
   "localhost 请求入口": "localhost HTTP endpoint",

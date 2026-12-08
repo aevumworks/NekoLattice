@@ -259,7 +259,7 @@ const {
   }, []);
 
   // 应用内更新检查：启动后读 GitHub Releases 最新 tag，有新版本才写 updateInfo
-  // （设置页提示，不自动下载）；检查失败静默，保持「已是最新」显示。
+  // （设置页提示，不自动下载）；检查失败静默，只显示当前安装版本。
   useEffect(() => {
     if (!desktopRuntime) return;
     let active = true;
